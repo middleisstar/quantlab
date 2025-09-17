@@ -1,0 +1,13 @@
+run:
+  strategy: sma_cross_eqw              # SMA 크로스 전략 이름
+  exec:
+    fill_on: next_open                 # 시그널 D일 → D+1 시가 체결
+    fee_bps: 5                         # 수수료 (bps)
+    slippage_bps: 5                    # 슬리피지 (bps)
+
+universe:
+  tickers: ["005930","000660","035420"]   # 삼성전자, 하이닉스, NAVER
+
+strategy_params:
+  fast: 20                             # 단기 이동평균 기간
+  slow: 60                             # 장기 이동평균 기간

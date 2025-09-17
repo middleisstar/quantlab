@@ -1,0 +1,23 @@
+run:
+  start: "2018-01-01"               # 백테스트 시작일
+  end:   "2025-09-15"               # 백테스트 종료일
+  init_cash: 100000000              # 초기 자산 (예: 1억원)
+  provider: pykrx                   # 데이터 공급자 (pykrx_provider.py 사용)
+  strategy: xs_momentum_topn        # 기본 전략 (덮어쓰기 가능)
+  metrics:                          # 기본으로 계산할 성과 지표
+    - cum_return
+    - drawdown
+    - rolling_sharpe_63
+  exec:                             # 기본 체결/비용 가정
+    fill_on: next_open              # D일 신호 → D+1 시가 체결
+    fee_bps: 5                      # 수수료 (basis points, 0.05%)
+    slippage_bps: 5                 # 슬리피지 (bps)
+
+universe:
+  tickers: ["005930","000660","035420","051910","207940",
+            "068270","005380","105560","028260","096770"]   # 기본 유니버스 (KOSPI200 일부)
+
+strategy_params:
+  lookback_days: 126                # 모멘텀 계산 기간 (6개월)
+  top_n: 5                          # 상위 종목 개수
+  min_price: 10000                  # 최소 주가 필터

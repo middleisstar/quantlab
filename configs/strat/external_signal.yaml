@@ -1,0 +1,16 @@
+run:
+  strategy: external_signal_weights     # 외부 시그널 기반 전략
+  exec:
+    fill_on: next_open                  # 체결 시점 (D+1 시가)
+    fee_bps: 5
+    slippage_bps: 5
+
+universe:
+  tickers: ["005930","000660","035420","051910","207940"]
+
+strategy_params:
+  signal_path: "data/signals/my_signal.csv"   # NLP가 업데이트하는 시그널 파일
+  format: "score"                             # "score" → 점수 기반, "weight" → 최종 비중
+  rebal: "month_end"                          # month_end | week_end | day 등
+  top_n: 20                                   # format=score일 때 상위 N개 선택
+  normalize: true                             # 비중 합계=1로 정규화 여부

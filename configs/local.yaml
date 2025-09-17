@@ -1,0 +1,14 @@
+run:
+  start: "2022-01-01"        # 로컬에서는 최근 데이터만 돌려보기
+  end: "2025-09-15"
+  init_cash: 50000000        # 테스트라서 5천만원만
+  exec:
+    fee_bps: 10              # 내 브로커 수수료 0.1% 반영
+    slippage_bps: 8          # 체결 불리함 더 크게 가정
+  provider: pykrx            # 여전히 KRX 데이터 사용
+
+universe:
+  tickers: ["005930","000660","035420"]   # 로컬 테스트는 소수 종목만
+
+strategy_params:
+  top_n: 3                   # 빠른 테스트 위해 상위 3종목만 선택

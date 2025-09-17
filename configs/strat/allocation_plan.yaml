@@ -1,0 +1,27 @@
+run:
+  strategy: allocation_plan     # 이걸로 어떤 전략을 쓸지 지정
+  exec:
+    fill_on: next_open          # 체결 시점 (예: D일 신호 → D+1 시가 체결)
+    fee_bps: 5                  # 수수료 (bps)
+    slippage_bps: 5             # 슬리피지 (bps)
+
+universe:
+  tickers: ["005930","000660","035420"]   # 삼성전자, 하이닉스, NAVER
+
+manual_allocation:
+  lots:
+    - ticker: "005930"
+      buy_date: "2022-01-03"
+      sell_date: "2024-12-31"
+      weight: 0.4
+      note: "삼성전자 1차 매수"
+    - ticker: "000660"
+      buy_date: "2023-03-01"
+      sell_date: null
+      weight: 0.3
+      note: "하이닉스 장기 보유"
+    - ticker: "035420"
+      buy_date: "2024-01-10"
+      sell_date: "2025-06-30"
+      weight: 0.3
+      note: "네이버 단기 투자"

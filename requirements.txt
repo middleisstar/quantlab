@@ -1,0 +1,8 @@
+pandas>=2.2.0
+numpy>=1.26.0
+pykrx>=1.0.48
+PyYAML>=6.0
+matplotlib>=3.9.0
+duckdb>=1.0.0
+quantstats>=0.0.62
+pytest>=8.0.0

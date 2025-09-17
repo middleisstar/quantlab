@@ -1,0 +1,15 @@
+run:
+  strategy: xs_momentum_topn           # 사용할 전략 클래스 이름
+  exec:
+    fill_on: next_open                 # D일 신호 → D+1 시가 체결
+    fee_bps: 5                         # 수수료 (bps)
+    slippage_bps: 5                    # 슬리피지 (bps)
+
+universe:
+  tickers: ["005930","000660","035420","051910","207940",
+            "068270","005380","105560","028260","096770"]
+
+strategy_params:
+  lookback_days: 126                   # 모멘텀 계산 기간 (126일 ≈ 6개월)
+  top_n: 5                             # 상위 몇 종목을 살지
+  min_price: 10000                     # 최소 주가 필터 (원 단위, 선택적)
